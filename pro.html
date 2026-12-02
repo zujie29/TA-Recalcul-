@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="mg">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Produit productif — Calendrier personnalisé</title>
+  <link rel="stylesheet" href="style.css?v=20261202">
+  <style>
+    .pro-shell { max-width: 1200px; margin: 18px auto 28px; padding: 0 20px 20px; }
+    .pro-grid { display: grid; grid-template-columns: minmax(280px, 420px) 1fr; gap: 16px; }
+    .date-entry { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: end; }
+    .date-entry input { height: 44px; }
+    .date-entry button { height: 44px; min-width: 44px; }
+    .chosen-dates { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .date-chip { display: flex; align-items: center; gap: 8px; border: 1px solid #bfd0e2; background: #edf4fb; border-radius: 20px; padding: 7px 9px 7px 12px; }
+    .date-chip button { width: 26px; height: 26px; padding: 0; border-radius: 50%; background: #dbe6f2; color: #1d2a39; box-shadow: none; }
+    .pro-table table { min-width: 720px; }
+    @media (max-width: 760px) { .pro-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="pro-shell">
+    <header class="topbar">
+      <div><p class="eyebrow">Ara-bola</p><h1>Produit productif</h1></div>
+      <nav class="page-nav" aria-label="Navigation">
+        <a href="index.html">RFR / CIM</a>
+        <a class="active" href="pro.html">Produit productif</a>
+      </nav>
+    </header>
+
+    <main class="pro-grid">
+      <section class="panel form-panel">
+        <h2>Toetran'ny fampindramam-bola</h2>
+        <form id="pro-form">
+          <div class="field-group"><label for="pro-name">ANARANA :</label><input id="pro-name" type="text" required></div>
+          <div class="field-group"><label for="pro-number">LAHARANA :</label><input id="pro-number" type="text" required></div>
+          <div class="field-group"><label for="pro-product">Type de produit</label><input id="pro-product" type="text" value="Productif" required></div>
+          <div class="field-group"><label for="pro-amount">Reni-vola</label><div class="input-wrap"><span>Ar</span><input id="pro-amount" type="number" min="0" step="100" value="1000000" required></div></div>
+          <div class="field-group"><label for="pro-rate">Tahan'ny Zana-bola</label><div class="input-wrap"><input id="pro-rate" type="number" min="0" step="0.01" value="3.50" required><span>%</span></div></div>
+          <div class="field-group"><label for="pro-start">Daty manomboka</label><div class="input-wrap"><input id="pro-start" type="date" required></div></div>
+
+          <div class="field-group">
+            <label for="pro-date">Daty fanonerana</label>
+            <div class="date-entry">
+              <input id="pro-date" type="date">
+              <button id="add-date-btn" type="button" title="Ajouter la date">+</button>
+            </div>
+            <div id="chosen-dates" class="chosen-dates"></div>
+          </div>
+
+          <button type="submit">Kajy ny fandaharam-potoana</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <h2>Famintinana</h2>
+        <div class="summary-grid">
+          <div class="summary-item"><span class="label">Totaly naverina</span><strong id="pro-total-paid">0 Ar</strong></div>
+          <div class="summary-item"><span class="label">Totaly zana-bola</span><strong id="pro-total-interest">0 Ar</strong></div>
+          <div class="summary-item full-row"><span class="label">Daty fanonerana</span><strong id="pro-duration">0</strong></div>
+        </div>
+      </section>
+    </main>
+
+    <section class="panel report-table-panel pro-table">
+      <div class="table-header report-header"><h2>TABILAO FAMERENANAM-BOLA — PRODUIT PRODUCTIF</h2></div>
+      <div class="table-wrap report-wrap">
+        <table class="report-table">
+          <tbody>
+            <tr class="report-meta-row"><td><strong>ANARANA :</strong> <span id="report-name"></span></td><td><strong>LAHARANA :</strong> <span id="report-number"></span></td></tr>
+            <tr class="report-meta-row"><td><strong>Karazana Fampindramana :</strong> <span id="report-product"></span></td><td><strong>Zana-bola :</strong> <span id="report-rate"></span></td></tr>
+            <tr class="report-meta-row"><td><strong>Daty manomboka :</strong> <span id="report-start"></span></td><td><strong>Isan'ny famerenana :</strong> <span id="report-count">0</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-wrap report-wrap table-space">
+        <table class="report-table detail-table">
+          <thead><tr><th>Laharana</th><th>Daty famerenana</th><th>Renivola sisa</th><th>Renivola aloa</th><th>Zana-bola</th><th>Totaliny</th></tr></thead>
+          <tbody id="pro-schedule"></tbody>
+          <tfoot id="pro-footer"></tfoot>
+        </table>
+      </div>
+
+ </div>
+
+  <script src="pro.js?v=20261202"></script>
+
+</body>
+</html>

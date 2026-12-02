@@ -35,6 +35,33 @@ select {
 
 .topbar {
   margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.page-nav {
+  display: flex;
+  gap: 8px;
+}
+
+.page-nav a {
+  display: inline-block;
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+
+.page-nav a.active {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: #fff;
 }
 
 .eyebrow {
@@ -355,6 +382,20 @@ tbody tr:hover {
 }
 
 @media (max-width: 760px) {
+  .topbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .page-nav {
+    width: 100%;
+  }
+
+  .page-nav a {
+    flex: 1;
+    text-align: center;
+  }
+
   .main-grid {
     grid-template-columns: 1fr;
   }
